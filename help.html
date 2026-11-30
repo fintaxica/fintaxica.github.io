@@ -29,7 +29,7 @@
   <div class="wrap">
     <p class="eyebrow">Help</p>
     <h1>FinTaxica user guide</h1>
-    <p>How everything in the app works, step by step · Updated 20 November 2026</p>
+    <p>How everything in the app works, step by step · Updated 28 November 2026</p>
   </div>
 </div>
 
@@ -44,6 +44,7 @@
       <li><a href="#instant-cash">Instant cash</a></li>
       <li><a href="#adding-entries">Adding entries</a></li>
       <li><a href="#templates">Templates &amp; recurring</a></li>
+      <li><a href="#loans">Loans &amp; EMIs</a></li>
       <li><a href="#activity">Activity</a></li>
       <li><a href="#tags">Tags</a></li>
       <li><a href="#invest">Investments</a></li>
@@ -226,7 +227,7 @@
 
     <!-- ============================================================ -->
     <h2 id="templates">Templates &amp; recurring payments</h2>
-    <p>A <strong>template</strong> is a saved entry you can add again in one tap, such as your usual chai or the weekly groceries. A template that repeats is a <strong>recurring payment</strong>, such as rent, an EMI, a SIP or your salary.</p>
+    <p>A <strong>template</strong> is a saved entry you can add again in one tap, such as your usual chai or the weekly groceries. A template that repeats is a <strong>recurring payment</strong>, such as rent, a SIP or your salary. For a loan, set it up as a loan instead (see <a href="#loans">Loans &amp; EMIs</a>): its EMIs are then split into interest and principal for you.</p>
 
     <h3>Save an entry as a template</h3>
     <ol class="steps-list">
@@ -261,6 +262,32 @@
       <li><strong>Skipped one by mistake?</strong> Open the template and set <strong>Last done</strong> to an earlier date. The payment comes back on the Due card.</li>
     </ul>
     <div class="callout"><p><strong>Tip:</strong> A payment set for the 29th, 30th or 31st falls on the last day of shorter months, then goes back to its usual day.</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="loans">Loans &amp; EMIs</h2>
+    <p>A loan is a <strong>Borrowed</strong> source with its EMIs set up. FinTaxica then splits every EMI into <strong>interest</strong> (an expense, “Loan interest”) and <strong>principal</strong> (what brings your loan down), and shows what you still owe.</p>
+
+    <h3>Add a loan</h3>
+    <ol class="steps-list">
+      <li>Add a source, choose the type <strong>Borrowed</strong>, and give it a name such as <code>Car loan</code>.</li>
+      <li>Turn on <strong>This is a loan with EMIs</strong> and pick the loan type (home, vehicle, personal, education or other).</li>
+      <li>Choose <strong>New loan</strong> if you're taking it now, or <strong>Already paying</strong> for one that's running. For a running loan, enter how much you still owe.</li>
+      <li>Enter the <strong>interest rate (a year)</strong> and either the <strong>tenure</strong> in months or the <strong>EMI</strong>, the date of the first or next EMI, and where <strong>EMIs are paid from</strong> (a bank, wallet or cash source).</li>
+      <li>For a new loan, say <strong>where the money went</strong>: into one of your sources, or <strong>paid directly</strong> (for example to a builder or car dealer).</li>
+      <li>Check the preview — the EMI, the interest in all and the last EMI date — and save.</li>
+    </ol>
+
+    <h3>Each month</h3>
+    <p>When an EMI is due, it shows in the <strong>Due</strong> card on Home. Tap <strong>Add</strong> and it's recorded already split, for example “₹14,500 · ₹3,210 interest, ₹11,290 principal”. Nothing is added by itself, and <strong>Skip</strong> marks a month as done without adding it.</p>
+    <div class="callout"><p>If an EMI doesn't even cover the month's interest, FinTaxica warns you: what you owe would never go down. Check the rate and the EMI.</p></div>
+
+    <h3>Prepay, change the rate or close</h3>
+    <p>Open the loan from your sources to see what you owe, EMIs left, the last EMI, and the interest and principal paid so far. From there:</p>
+    <ul>
+      <li><strong>Prepay</strong>: record an extra payment, then choose <strong>Keep the EMI, finish sooner</strong> (saves the most interest) or <strong>Lower the EMI</strong> (same end date, smaller EMIs).</li>
+      <li><strong>Change rate</strong>: applies from the next EMI. EMIs already added keep their split. You can enter a new EMI too.</li>
+      <li><strong>Close loan</strong>: once nothing is left to pay. Its EMIs stop; the loan and its entries stay as they are.</li>
+    </ul>
 
     <!-- ============================================================ -->
     <h2 id="activity">Activity</h2>
@@ -432,7 +459,7 @@
     <p>A source's balance is the amount you started with plus every entry since. A difference usually means an entry is missing (often bank charges, interest or a small UPI payment) or was added twice. Search Activity for that source to check. To simply match the bank, tap the source and type the bank's balance. FinTaxica records the difference as a balance adjustment, which isn't counted as spending or income.</p>
 
     <h3>Does FinTaxica see my bank account?</h3>
-    <p>No. FinTaxica never connects to your bank, never asks for bank logins, and never reads your SMS. It only knows what you enter yourself.</p>
+    <p>No. FinTaxica never connects to your bank, never asks for bank logins, and doesn't read your SMS. It only knows what you enter yourself.</p>
 
     <h3>Is the tax figure exact?</h3>
     <p>No. It's an estimate under India's new regime, based only on what you've recorded, and some income types and rules aren't covered yet (see <a href="#tax">Tax estimate</a>). It isn't tax advice. Check with a tax professional before filing.</p>
