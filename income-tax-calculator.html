@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Income Tax Calculator FY 2026-27 (New Regime) – Free | FinTaxica</title>
+<meta name="description" content="Free income tax calculator for FY 2026-27 under India's new tax regime. See your tax, the ₹12 lakh rebate, standard deduction, cess and monthly TDS in seconds.">
+<meta name="theme-color" content="#0F1729">
+<link rel="canonical" href="https://fintaxica.github.io/income-tax-calculator.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FinTaxica">
+<meta property="og:title" content="Income Tax Calculator FY 2026-27 (New Regime) – FinTaxica">
+<meta property="og:description" content="Work out your income tax under India's new regime for FY 2026-27: slabs, the ₹12 lakh rebate, standard deduction, cess and monthly TDS.">
+<meta property="og:url" content="https://fintaxica.github.io/income-tax-calculator.html">
+<meta property="og:image" content="https://fintaxica.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "FinTaxica Income Tax Calculator (FY 2026-27, new regime)", "url": "https://fintaxica.github.io/income-tax-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "description": "Free calculator for income tax in India under the new regime for FY 2026-27, with the ₹75,000 standard deduction, the ₹12 lakh rebate, marginal relief and 4% cess.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": {"@id": "https://fintaxica.github.io/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "FinTaxica", "item": "https://fintaxica.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Income tax calculator", "item": "https://fintaxica.github.io/income-tax-calculator.html"}]}]}</script>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/tax-calc.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/icon-512.png" alt="">FinTaxica</a>
+    <nav class="nav" aria-label="Main">
+      <a href="./#features">Features</a>
+      <a href="expense-tracker.html">Expense tracker</a>
+      <a href="income-tax-calculator.html" aria-current="page">Tax calculator</a>
+      <a href="help.html">Guide</a>
+      <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.fintaxica.app">Get the app</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="doc-hero">
+  <div class="wrap">
+    <p class="eyebrow">Free tool · India · New regime</p>
+    <h1>Income tax calculator FY 2026-27</h1>
+    <p>Find your income tax under India's new tax regime for FY 2026-27 (1 April 2026 to 31 March 2027), including the ₹75,000 standard deduction, the ₹12 lakh rebate and 4% cess. Checked December 2026.</p>
+  </div>
+</div>
+
+<section class="landing">
+  <div class="wrap">
+    <form class="calc" id="tax-form" novalidate>
+      <div class="card">
+        <h2>Your income for the year</h2>
+        <div class="field">
+          <label for="salary">Salary or pension (yearly, before tax)</label>
+          <input id="salary" name="salary" type="text" inputmode="numeric" autocomplete="off" value="15,00,000" aria-describedby="salary-words">
+          <p class="hint" id="salary-words"></p>
+        </div>
+        <div class="field">
+          <label for="other">Other income (interest, rent, freelance profit)</label>
+          <input id="other" name="other" type="text" inputmode="numeric" autocomplete="off" value="" placeholder="0" aria-describedby="other-words">
+          <p class="hint" id="other-words"></p>
+        </div>
+        <p class="calc-note">The ₹75,000 standard deduction applies to salary or pension only. Capital gains are taxed separately and aren't included here.</p>
+      </div>
+
+      <div class="card" aria-live="polite">
+        <h2>Your income tax</h2>
+        <div class="calc-total" id="r-total">₹97,500</div>
+        <p class="calc-sub" id="r-monthly">About ₹8,125 a month</p>
+        <ul class="calc-lines">
+          <li><span>Total income</span><span id="r-gross"></span></li>
+          <li><span>Standard deduction</span><span id="r-std"></span></li>
+          <li><span>Taxable income</span><span id="r-taxable"></span></li>
+          <li><span>Tax on slabs</span><span id="r-slab"></span></li>
+          <li><span>Rebate (up to ₹12 lakh)</span><span id="r-rebate"></span></li>
+          <li id="r-relief-row" hidden><span>Marginal relief</span><span id="r-relief"></span></li>
+          <li><span>Health &amp; education cess (4%)</span><span id="r-cess"></span></li>
+          <li class="total"><span>Total tax for the year</span><span id="r-total-line"></span></li>
+        </ul>
+        <p class="calc-note" id="r-surcharge" hidden>Above ₹50 lakh a surcharge also applies, which this calculator doesn't include.</p>
+        <details>
+          <summary>See tax slab by slab</summary>
+          <table class="table">
+            <thead><tr><th>Slab</th><th>Rate</th><th>Your income</th><th>Tax</th></tr></thead>
+            <tbody id="r-slabs"></tbody>
+          </table>
+        </details>
+      </div>
+    </form>
+  </div>
+</section>
+
+<div class="wrap">
+  <article class="prose" style="padding:40px 0 24px">
+    <h2 id="slabs">New regime tax slabs for FY 2026-27</h2>
+    <p>The new regime is the default for everyone. For FY 2026-27 the slabs, the rebate and the standard deduction are the same as for FY 2025-26.</p>
+    <table class="table">
+      <thead><tr><th>Taxable income</th><th>Tax rate</th></tr></thead>
+      <tbody>
+        <tr><td>Up to ₹4,00,000</td><td>Nil</td></tr>
+        <tr><td>₹4,00,001 – ₹8,00,000</td><td>5%</td></tr>
+        <tr><td>₹8,00,001 – ₹12,00,000</td><td>10%</td></tr>
+        <tr><td>₹12,00,001 – ₹16,00,000</td><td>15%</td></tr>
+        <tr><td>₹16,00,001 – ₹20,00,000</td><td>20%</td></tr>
+        <tr><td>₹20,00,001 – ₹24,00,000</td><td>25%</td></tr>
+        <tr><td>Above ₹24,00,000</td><td>30%</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="how">How your tax is worked out</h2>
+    <ol class="steps-list">
+      <li><strong>Standard deduction.</strong> ₹75,000 comes off your salary or pension.</li>
+      <li><strong>Tax on each slab.</strong> Each part of your taxable income is taxed at its slab's rate, so a raise only adds tax on the extra amount.</li>
+      <li><strong>Rebate.</strong> If your taxable income is ₹12 lakh or less, a rebate of up to ₹60,000 (the "87A rebate") cancels the tax. For a salaried person, that means no tax on a salary of up to ₹12.75 lakh.</li>
+      <li><strong>Marginal relief.</strong> Just above ₹12 lakh, your tax can't be more than the income above ₹12 lakh, so earning a little more never leaves you worse off.</li>
+      <li><strong>Cess.</strong> 4% health and education cess is added to the tax.</li>
+    </ol>
+    <div class="callout"><p><strong>Not included:</strong> surcharge (incomes above ₹50 lakh), capital gains (taxed at their own rates, and the rebate doesn't apply to them), deductions such as your employer's NPS contribution, and the old regime. This is an estimate, not tax advice.</p></div>
+
+    <h2 id="examples">Examples for salaried people</h2>
+    <table class="table">
+      <thead><tr><th>Salary (a year)</th><th>Taxable income</th><th>Tax incl. cess</th><th>A month</th></tr></thead>
+      <tbody>
+        <tr><td>₹7,00,000</td><td>₹6,25,000</td><td>₹0</td><td>₹0</td></tr>
+        <tr><td>₹12,75,000</td><td>₹12,00,000</td><td>₹0</td><td>₹0</td></tr>
+        <tr><td>₹13,00,000</td><td>₹12,25,000</td><td>₹26,000</td><td>₹2,167</td></tr>
+        <tr><td>₹15,00,000</td><td>₹14,25,000</td><td>₹97,500</td><td>₹8,125</td></tr>
+        <tr><td>₹20,00,000</td><td>₹19,25,000</td><td>₹1,92,400</td><td>₹16,033</td></tr>
+        <tr><td>₹25,00,000</td><td>₹24,25,000</td><td>₹3,19,800</td><td>₹26,650</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="track">Track your tax all year, not just once</h2>
+    <p>A one-off calculation goes out of date the moment you earn interest, sell shares or get a bonus. <a href="./">FinTaxica</a>, our free money manager for Android, keeps a running estimate from the entries you already record: salary and the TDS your employer deducts, bank interest, dividends, and capital gains with losses carried forward and tax-harvesting hints. Everything is saved in a Google Sheet in your own Google Drive.</p>
+    <p><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.fintaxica.app">Get FinTaxica on Google Play</a></p>
+
+    <h2 id="faq">Questions</h2>
+  </article>
+  <div class="faq" style="padding-bottom:72px">
+    <details><summary>Is income up to ₹12 lakh tax-free in FY 2026-27?</summary>
+      <p>Under the new regime, yes: if your taxable income is ₹12 lakh or less, the rebate cancels the tax. With the ₹75,000 standard deduction, a salary of up to ₹12.75 lakh pays no income tax. Capital gains taxed at special rates don't get this rebate.</p></details>
+    <details><summary>What is the standard deduction in the new regime?</summary>
+      <p>₹75,000 a year, taken off salary or pension income. It doesn't apply to interest, rent or business income.</p></details>
+    <details><summary>Did the tax slabs change for FY 2026-27?</summary>
+      <p>No. The slabs, the ₹12 lakh rebate and the ₹75,000 standard deduction are the same as for FY 2025-26.</p></details>
+    <details><summary>How much TDS will my employer deduct each month?</summary>
+      <p>Roughly your yearly tax divided by 12, which the calculator shows as the monthly figure. If your salary changes during the year, your employer adjusts the remaining months.</p></details>
+    <details><summary>Does this calculator cover the old regime?</summary>
+      <p>No. It covers the new regime only, which is the default. FinTaxica's in-app estimate also uses the new regime.</p></details>
+  </div>
+</div>
+
+<section class="cta-band" style="padding-top:0">
+  <div class="wrap">
+    <div class="card">
+      <h2>Know your tax before March, not after.</h2>
+      <p>FinTaxica is free on Google Play and updates your tax estimate with every entry.</p>
+      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.fintaxica.app">Get it on Google Play</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="./"><img src="assets/icon-512.png" alt="">FinTaxica</a>
+      <p class="muted" style="margin:12px 0 0;max-width:30em">Private personal finance. Your money, your sheet, your Drive.</p>
+    </div>
+    <div>
+      <h4>Product</h4>
+      <ul><li><a href="./#features">Features</a></li><li><a href="expense-tracker.html">Expense tracker</a></li><li><a href="income-tax-calculator.html">Income tax calculator</a></li><li><a href="./#faq">FAQ</a></li><li><a href="help.html">User guide</a></li></ul>
+    </div>
+    <div>
+      <h4>Legal &amp; support</h4>
+      <ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Service</a></li><li><a href="delete-data.html">Delete your data</a></li><li><a href="mailto:fintaxica@gmail.com">fintaxica@gmail.com</a></li></ul>
+    </div>
+    <div class="legal"><span>© 100&nbsp;Sangrama, 2026. All rights reserved.</span><span>FinTaxica is not affiliated with Google. Google Drive and Google Sheets are trademarks of Google LLC.</span></div>
+  </div>
+</footer>
+</body>
+</html>
